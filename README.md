@@ -1,6 +1,6 @@
 # Conflicts of private replacements and twenty-three four-sets
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Reproduction scripts](ci) · [Certificate checks](src) · [GitHub Actions](https://github.com/Javilop/erdos-719-twenty-three/actions/workflows/verify.yml)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean and finite inputs](LEAN.md) · [Reproduction scripts](ci) · [Certificate checks](src) · [GitHub Actions](https://github.com/Javilop/erdos-719-twenty-three/actions/workflows/verify.yml)
 
 For a family of four-element sets, take as many members as possible without repeating a triple. If this gives $m\le23$ members, at most $3m$ triples suffice to cover the whole family. There is no bound on the number of points.
 
@@ -27,6 +27,12 @@ python3 -B ci/prices.py
 
 Set `GENG` to an explicit executable path if needed. The scripts also look for `nauty-geng` and `geng`. Set `CXX` and `CXXFLAGS` for the compiler and flags. Assertions are required. The graph and cut scripts accept `--workers 1` for sequential checks.
 
+## Lean 4
+
+[Lean guide](LEAN.md) · [Exact statements](formal/Bridge.lean) · [Finite assumptions](formal/TwentyThree.lean)
+
+Lean proves the deduction from twelve explicit finite tests, including seven carried over from the previous paper. The graph and SAT computations are external. The proof checks the numerical comparisons in Sections 7 and 12 directly in Lean, using a shorter argument for the second one.
+
 ## Attribution and licensing
 
-Javi Lopez directed the work and used OpenAI Codex extensively in the research, proof development, coding, testing and writing. Code is [MIT](LICENSE). The article and original supporting data are [CC BY 4.0](LICENSE-DATA).
+Javi Lopez directed the work and used OpenAI Codex extensively in the research, proof development, coding, testing and writing. Original code is [MIT](LICENSE). The copied definitions from Formal Conjectures are [Apache 2.0](formal/LICENSE-Formal-Conjectures.txt). The article and original supporting data are [CC BY 4.0](LICENSE-DATA).

@@ -1,0 +1,12 @@
+name = "sauer719"
+version = "1.0.0"
+defaultTargets = ["Sauer719"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Sauer719"
+roots = ["AllBills", "Alternatives", "AroundTriple", "AtDark", "Audit", "Augment", "Back", "Base", "BestRows", "Bill", "Bisect", "Blocks23", "Bridge", "Broad", "Budget21", "Buy", "Ceiling", "CheapCut", "ChoosePoint", "CodeTable", "Cones", "ConnectedRows", "Contacts", "Costly", "DarkBudget", "DarkEdges", "Decomposition", "DeletionTable", "Descent", "DescentTrails", "DirectedRows", "Divisions", "DoubleCount", "DoubleDuty", "Eighty", "Extension", "FiniteGraph", "FirstFail", "FivePlusFive", "Flexible", "Floors21", "Fourteen", "Geometry", "Grow", "Levels", "Limits", "LinkFloors", "Locate", "LowCharge", "LowCost23", "LowFive", "LowGroup", "LowLines", "LowSum", "LowerBill", "Menus", "Minimal", "MissingPairs", "Mixed", "Moments", "Moves", "Narrow", "Near", "Neighbors", "Net", "Nine", "Nineteen", "Nondiscount", "Numbers", "Obstruction", "OneMore", "Orbit", "OrderEleven", "OrderTwelve", "OrderedLinks", "OrderedTransfer", "Outgoing", "Packing", "Pairings", "Pin", "Pinned", "PinnedWeight", "Positions", "Profile23", "Projection", "Reachable", "Receipts", "Rename", "Repeated", "Rings", "RowCovers", "SQS", "Seed", "Selection", "Shadow", "Short21", "Sixteen", "SparseCut", "Squeeze", "Stable", "Statement", "StrictBill", "Support", "Support23", "TenRemoval", "Thirteen", "Threshold", "ThroughFourteen", "Tile", "Totals", "TransferTwenty", "TransferTwentyOne", "TransferTwentyThree", "Turan", "TuranData", "Twelve", "Twenty", "TwentyOne", "TwentyThree", "Twin", "TwoBooks", "TwoFives", "TwoSides", "Volume", "WeakLinks", "Weights"]
