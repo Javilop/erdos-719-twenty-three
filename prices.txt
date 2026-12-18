@@ -1,0 +1,7 @@
+m 22 upper prices by book count 306 310 314 318 322 325 325 320
+m 23 upper prices by book count 320 325 330 335 340 345 346 347
+order 13, admissible degree lists by p 14182 6102 1897 595 569 68 4
+order 13, lower bounds on three times link size 217 222 221 234 236 249 259
+support 12 incompatible lower and upper 936 892
+support 13 incompatible lower and upper 1014 1012
+support 14 incompatible lower and upper 1022 1012

@@ -1,0 +1,13 @@
+absent max-degree price graphs survivors minimum excluded strengthened
+17 7 20 7646731 0 - 0 0
+16 7 21 2884844 0 - 0 0
+13 7 22 119301 0 - 0 0
+11 7 23 12711 0 - 0 0
+10 6 23 4129 32 232 0 2
+9 6 23 1389 263 232 1 0
+7 6 25 174 0 - 0 0
+6 6 25 68 11 232 0 0
+5 6 25 26 26 234 0 0
+4 6 27 11 0 - 0 0
+2 6 29 2 0 - 0 0
+Checked all shadow batches and rejected a truncated graph.
