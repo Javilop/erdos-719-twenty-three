@@ -39,7 +39,15 @@ jobs:
           CXXFLAGS: -O3 -march=native -Wall -Wextra
         run: |
           set -euo pipefail
-          python3 -BO "ci/$CHECK.py" | tee "results/$CHECK.txt"
+          if [[ "$CHECK" == prices ]]; then
+            python3 -BO ci/prices.py | tee results/prices.txt
+          else
+            export REAL_GENG="$(command -v nauty-geng)"
+            export GENG=./orbit-count.py ORBIT_FILTER=./orbit-filter
+            g++ -std=c++20 -O3 -Wall -Wextra orbit-filter.cpp -o orbit-filter
+            python3 -B orbit-controls.py | tee results/orbit-controls.txt
+            python3 -BO "ci/$CHECK.py" --workers 1 | tee "results/$CHECK.txt"
+          fi
           diff -u "$CHECK.txt" "results/$CHECK.txt"
           { echo "### $CHECK"; echo '~~~text'; cat "results/$CHECK.txt"; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

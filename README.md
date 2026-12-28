@@ -11,6 +11,10 @@ This extends the [packing bound of 21](https://github.com/Javilop/erdos-719-twen
 - For uniformity $k\ge4$ with the same packing limit, the theorem gives $\tau\le(k-1)\nu$, counting covers and packings by faces of size $k-1$. This attains the [Aharoni–Zerbib conjectured factor](https://arxiv.org/abs/1611.07497) at $k=4$. For larger $k$ it gives a weaker factor.
 - This is a partial result on [Erdős Problem 719](https://www.erdosproblems.com/719). Section 14 gives the local condition after grouping simplices by their ordered prefixes. At rank three, each component of tetrahedra joined by a common triangle must have packing number at most 23. Different components can have arbitrarily large total packing number.
 
+## How to check graph coverage
+
+The [review guide](REVIEW-xc4676.md) maps the ten graph hypotheses to finite checks, including two earlier batches at order twelve. The two triple hypotheses remain separate. The public workflow now compares the generated streams with an independent orbit count and rejects isomorphic duplicates. These computations are outside Lean. The Lean statements and the paper are unchanged.
+
 ## Verification
 
 The mathematical argument is in the article. Its finite checks use C++20, Python 3.10+ and the graph generator `geng` from [nauty](https://pallini.di.uniroma1.it/). The [dependency notes](THIRD-PARTY-NOTICES.md) give the sources for the earlier results.
