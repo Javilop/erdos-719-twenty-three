@@ -1,0 +1,78 @@
+name: Check the shorter conditional transfer through twenty-three
+'on':
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  transfer:
+    name: Compare statements, build Lean and replay the proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Javilop/erdos-719-twenty-one
+          ref: 9a569d9609c84646ce537f1a032d06695bd6745b
+          path: inputs/ten
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Javilop/erdos-719-tight-families
+          ref: 80037b0feeb191137201a16dc5dbcfb46a0f6cba
+          path: inputs/family
+          persist-credentials: false
+      - name: Compare the three original conclusions and assemble the independent import tree
+        run: |
+          set -euo pipefail
+          mkdir results
+          git rev-parse HEAD | tee results/revision.txt
+          sha256sum --check SHA256SUMS > results/repository.txt
+          python3 -IBS hereditary/assemble.py inputs/ten inputs/family check | tee results/assembly.txt
+          (cd check && sha256sum --check ../hereditary/project.sha256) > results/modules.txt
+      - name: Install Lean 4.33.1
+        run: bash ci/install-lean.sh
+      - name: Fetch the pinned dependencies and Mathlib imports
+        run: |
+          set -euo pipefail
+          python3 -IBS check/ci/fetch.py
+          cd check/formal
+          lean --version
+          mapfile -t libs < MathlibModules.txt
+          lake exe cache get "${libs[@]}" || lake exe cache get "${libs[@]}"
+      - name: Build all 125 modules
+        working-directory: check/formal
+        run: |
+          set -euo pipefail
+          lake build --wfail | tee ../../results/build.txt
+          (cd .. && sha256sum --check ../hereditary/project.sha256) > ../../results/rechecked.txt
+      - name: Check fourteen axiom reports and eight rejected statements
+        working-directory: check/formal
+        run: |
+          set -euo pipefail
+          lake env python3 -IBS ../../hereditary/controls.py | tee ../../results/controls.txt
+      - name: Replay TransferAudit in a fresh kernel
+        working-directory: check/formal
+        run: |
+          set -euo pipefail
+          lake env leanchecker --fresh -v TransferAudit 2>&1 | tee ../../results/kernel.txt
+          echo "Fresh kernel replay passed." >> ../../results/kernel.txt
+          {
+            echo '### Conditional transfer for Erdős 719'
+            echo 'PointLemma, Profiles, SmallLinks and the five fields of DeletionInputs remain hypotheses.'
+            echo '~~~text'
+            cat ../../results/assembly.txt ../../results/controls.txt
+            tail -1 ../../results/kernel.txt
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: transfer-checks
+          path: results
+          if-no-files-found: error

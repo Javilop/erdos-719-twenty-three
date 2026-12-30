@@ -2,6 +2,8 @@
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean and finite inputs](LEAN.md) · [Reproduction scripts](ci) · [Certificate checks](src) · [GitHub Actions](https://github.com/Javilop/erdos-719-twenty-three/actions/workflows/verify.yml)
 
+**30 December 2026.** The [alternative Lean proof](hereditary/README.md) derives the three packing-through-23 statements and the four-set premise of the gap-four argument from the hereditary route. It keeps the local hypotheses and deletion inputs explicit. [Rebuild and statement checks](https://github.com/Javilop/erdos-719-twenty-three/actions/workflows/hereditary.yml).
+
 For a family of four-element sets, take as many members as possible without repeating a triple. If this gives $m\le23$ members, at most $3m$ triples suffice to cover the whole family. There is no bound on the number of points.
 
 This extends the [packing bound of 21](https://github.com/Javilop/erdos-719-twenty-one/blob/dcefb839b33b163effcc9dcff3b4b9c95b03f050/paper.pdf). A collision can be used to cover two link arrivals at once. After a matching removes those collisions, the other relevant conflicts have degree at most three. Sections 4–6 show how to choose simultaneous replacements using a pseudoforest. The final counting argument uses both endpoints of a pair.
